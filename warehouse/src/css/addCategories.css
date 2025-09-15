@@ -1,0 +1,491 @@
+.god-of-block-addCategories {
+  display: flex;
+  flex-direction: row;
+}
+
+.addToCategories,
+.editCategories,
+.deleteCategories {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.addToCategories.vision,
+.editCategories.vision,
+.deleteCategories.vision {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nameOfCategories {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+
+.entranceNewCategories {
+  margin-top: 5%;
+}
+
+.nameOfParensCategories,
+.TheСategoryToEdit,
+.entranceNewCategories,
+.entranceNewParentsCategories {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 3%;
+}
+
+.nameOfParensCategories select,
+.TheСategoryToEdit select,
+.entranceNewParentsCategories select {
+  width: 90%;
+}
+.nameOfCategories label,
+.nameOfParensCategories label,
+.TheСategoryToEdit label,
+.entranceNewCategories label,
+.entranceNewParentsCategories label {
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: center;
+  margin-bottom: 2%;
+}
+.nameOfCategories input,
+.entranceNewCategories input {
+  border-color: rgba(255, 181, 0, 1);
+  border-radius: 5px;
+  width: 90%;
+}
+.nameOfParensCategories p {
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.nameOfParensCategories label {
+  margin-top: 3%;
+}
+.saveOfCategories,
+.saveOfAddCategories,
+.deleteCategoriesGoToServer {
+  color: rgba(255, 181, 0, 1);
+  background-color: black;
+  border: none;
+  padding: 3% 25% 3% 25%;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all ease 0.5s;
+  margin-top: 5%;
+}
+.saveOfCategories:hover,
+.saveOfAddCategories:hover {
+  color: black;
+  background-color: rgba(255, 181, 0, 1);
+  transition: all ease 0.5s;
+}
+
+.addToCategories form,
+.editCategories form,
+.deleteCategories form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 15%;
+  position: absolute;
+  left: 50%;
+  top: 25%;
+}
+
+.removeWindow {
+  display: flex;
+  justify-content: end;
+  width: 100%;
+}
+
+.imgOfCloseForm {
+  cursor: pointer;
+}
+
+.СategoryAdded,
+.CategoriesEdit {
+  width: 11%;
+  position: fixed;
+  top: 90%;
+  left: -10%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.9);
+  padding: 7px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 181, 0, 1);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1002;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.СategoryAdded.visible,
+.CategoriesEdit.visible {
+  opacity: 1;
+  visibility: visible;
+  left: 7%;
+}
+
+.СategoryAdded p,
+.CategoriesEdit p {
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.timer-container {
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+
+.timer-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-circle-bg {
+  fill: none;
+  stroke: rgba(255, 181, 0, 0.2);
+  stroke-width: 5;
+}
+
+.timer-circle {
+  fill: none;
+  stroke: rgba(255, 181, 0, 1);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.subcategories-warning {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 5px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.subcategories-warning ul {
+  margin: 5px 0 0 20px;
+}
+
+.delete-confirm-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+}
+
+.subcategories-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin: 10px 0;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.confirm-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.visionTree {
+  padding: 20px;
+  width: calc(100% - 250px);
+  background-color: #f9f9f9;
+  min-height: 300px;
+}
+
+.categories-tree {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.categories-tree h3 {
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  border-bottom: 2px solid rgba(255, 181, 0, 0.3);
+  padding-bottom: 10px;
+}
+
+.tree-node {
+  margin-bottom: 5px;
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  padding: 8px 5px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.node-content:hover {
+  background-color: #f5f5f5;
+}
+
+.toggle-icon {
+  cursor: pointer;
+  margin-right: 8px;
+  width: 15px;
+  text-align: center;
+  color: rgba(255, 181, 0, 0.7);
+  font-size: 12px;
+}
+
+.node-name {
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.node-info {
+  font-family: Inter;
+  font-size: 12px;
+  color: #888;
+  margin-left: 10px;
+}
+
+.node-children {
+  border-left: 2px solid rgba(255, 181, 0, 0.3);
+  margin-left: 10px;
+  padding-left: 15px;
+  cursor: pointer;
+}
+
+.other-panel {
+  width: 100%;
+  background-color: #f9f9f9;
+}
+
+.headerOfControl,
+.VisionOfCategories {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-left: 1%;
+}
+
+.styleOfButtonAdded,
+.styleOfButtonRel,
+.styleOfButtonDel {
+  background-color: white;
+  border: none;
+  padding: 0.7% 0.7% 0.7% 0.7%;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  margin-left: 1%;
+}
+
+.styleOfButtonAdded:hover,
+.styleOfButtonRel:hover,
+.styleOfButtonDel:hover {
+  background-color: #f5f5f5;
+  transition: all 0.2s ease;
+}
+
+/* В ваш CSS файл добавьте */
+.categories-tree {
+  font-family: Arial, sans-serif;
+}
+
+.tree-node {
+  margin-left: 20px;
+}
+
+.level-0 {
+  margin-left: 0;
+  font-weight: bold;
+}
+
+.level-1 {
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+.level-2 {
+  margin-left: 40px;
+}
+
+.level-3 {
+  margin-left: 60px;
+}
+
+.level-4 {
+  margin-left: 80px;
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.node-content:hover {
+  background-color: #f5f5f5;
+}
+
+.toggle-icon {
+  margin-right: 5px;
+  cursor: pointer;
+  width: 15px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.toggle-icon-placeholder {
+  margin-right: 5px;
+  width: 15px;
+  text-align: center;
+  opacity: 0.5;
+}
+
+.node-name {
+  font-weight: 500;
+}
+
+.node-info {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #666;
+  opacity: 0.7;
+}
+
+.product-count {
+  margin-left: 5px;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.node-children {
+  border-left: 1px dashed #ddd;
+  margin-left: 7px;
+  padding-left: 13px;
+}
+.toggle-icon.static {
+  color: #999;
+  cursor: default;
+}
+
+.toggle-icon.static:hover {
+  color: #999;
+}
+
+.level-0 .node-name {
+  font-weight: bold;
+  color: #d35400;
+}
+
+.level-1 .node-name {
+  font-weight: 600;
+  color: #e67e22;
+}
+
+.level-2 .node-name {
+  font-weight: 500;
+  color: #f39c12;
+}
+
+.level-3 .node-name {
+  color: #f1c40f;
+}
+
+.level-4 .node-name {
+  color: #f39c12;
+  opacity: 0.9;
+}

@@ -1,0 +1,138 @@
+.left-dashbord {
+  background-color: black;
+  padding: 11% 0 0 11%;
+  height: 100vh;
+}
+
+.god-od-leftPanel {
+  width: 18%;
+}
+
+.linkToHome p,
+.productsCategories p,
+.links-of-warehouse p {
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: left;
+  padding-left: 3%;
+  margin: 0;
+}
+
+.menu-link {
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: left;
+  padding-left: 17%;
+}
+
+.productsCategories {
+  display: flex;
+}
+.links-of-warehouse {
+  display: flex;
+  align-items: center;
+}
+
+.productsCategories {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10%;
+}
+
+.links-of-warehouse {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 10%;
+}
+
+/* Контейнер для меню */
+.menu-container {
+  margin-bottom: 15px;
+}
+
+.button {
+  background-color: rgba(255, 181, 0, 0);
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: left;
+  padding-left: 3%;
+  margin: 0;
+  cursor: pointer;
+  border: none;
+}
+
+.dropdown-menu {
+  border-radius: 4px;
+  margin-top: 5px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-item {
+  padding: 0;
+  cursor: pointer;
+}
+
+.linkToHome {
+  display: flex;
+  margin-bottom: 10%;
+}
+
+.group-node {
+  font-weight: 600;
+  background-color: #f8f9fa;
+  border-left: 3px solid rgba(255, 181, 0, 1);
+}
+
+.subgroup-node {
+  font-weight: 400;
+  background-color: #ffffff;
+}
+
+.product-count {
+  color: #6c757d;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.category-type-selector,
+.parent-group-selector {
+  margin: 10px 0;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+  display: flex;
+}
+
+.category-type-selector label,
+.parent-group-selector label {
+  display: block;
+  margin-bottom: 5px;
+  color: rgba(255, 181, 0, 1);
+  font-weight: 600;
+}
+

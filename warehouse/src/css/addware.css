@@ -1,0 +1,43 @@
+.godOfWare {
+  display: flex;
+}
+
+.childOfWare {
+  width: 85%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.childOfWare form {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-god-of-names,
+.inputs-of-server-ware label {
+  color: rgba(255, 181, 0, 1);
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: left;
+  margin: 0;
+}
+
+.inputs-of-server-ware input {
+  padding: 2% 1% 2% 5%;
+  border-color: rgba(255, 181, 0, 1);
+  border-radius: 13px;
+  margin-top: 5%;
+  margin-bottom: 5%;
+}
+.inputs-of-server-ware {
+  display: flex;
+  flex-direction: column;
+}
+.input-god-of-names form button {
+    margin-bottom: 5%;
+}

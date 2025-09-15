@@ -24,7 +24,7 @@ function App () {
       console.log('Response Status:', response.status)
       console.log('Response Data:', responseData)
       if (response.ok) {
-        localStorage.setItem('token', response.token)
+        localStorage.setItem('token', responseData.token)
         main('/main')
       } else{
         console.log('Ошибка регистрации')

@@ -7,20 +7,43 @@ const authRoutes = require('./routes/auth')
 const userRoutes = require('./routes/user')
 const pool = require('./config/database')
 const { hashPassword } = require('./utils/bcrypt')
+const categoriesRoutes = require('./routes/categories')
+const productsRoutes = require('./routes/products')
+const warehousesRoutes = require('./routes/warehouses')
 
 console.log(
   'ENV:',
   process.env.PGDATABASE,
   process.env.PGUSER,
-  process.env.PGPASSWORD
+  process.env.PGPASSWORD,
+  process.env.NODE_ENV,
+  process.env.PGCLIENTENCODING 
 )
 
-app.use(cors())
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
+app.use(
+  cors({
+  origin: 'http://localhost:3000',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+  })
+)
+
+app.use((req, res, next) => {
+  res.header('Content-Type', 'application/json; charset=utf-8')
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  next()
+})
+
+app.use(express.json({ limit: '50mb' }))
+app.use(express.urlencoded({ extended: true, limit: '50mb' }))
 
 app.use('/api/auth', authRoutes)
 app.use('/api/users', userRoutes)
+app.use('/api/categories', categoriesRoutes)
+app.use('/api/products', productsRoutes)
+app.use('/uploads', express.static('uploads'))
+app.use('/api/warehouses', warehousesRoutes)
 
 async function createTables () {
   try {
@@ -142,39 +165,63 @@ async function createTables () {
   }
 }
 
-async function insertInitialData() {
+async function insertInitialData () {
   try {
-    const existingUsers = await pool.query('SELECT COUNT(*) FROM users');
-    const existingWarehouses = await pool.query('SELECT COUNT(*) FROM warehouses');
+    const existingUsers = await pool.query('SELECT COUNT(*) FROM users')
+    const existingWarehouses = await pool.query(
+      'SELECT COUNT(*) FROM warehouses'
+    )
 
-    if (existingUsers.rows[0].count > 0 && existingWarehouses.rows[0].count > 0) {
-      console.log('Initial data already exists, skipping insertion');
-      return;
+    if (
+      existingUsers.rows[0].count > 0 &&
+      existingWarehouses.rows[0].count > 0
+    ) {
+      console.log('Initial data already exists, skipping insertion')
+      return
     }
 
-    await pool.query(
-      `INSERT INTO warehouses (name, parent_id) 
-       VALUES ('Основной', NULL) 
-       ON CONFLICT (name) DO NOTHING`
-    );
+    const checkMainWarehouse = await pool.query(
+      'SELECT COUNT(*) FROM warehouses WHERE name = $1',
+      ['Основной']
+    )
+    if (checkMainWarehouse.rows[0].count === '0') {
+      await pool.query(
+        `INSERT INTO warehouses (name, parent_id) 
+         VALUES ($1, $2)`,
+        ['Основной', null]
+      )
+    }
 
-    await pool.query(
-      `INSERT INTO warehouses (name, parent_id) 
-       VALUES ('Монтаж(Производство)', NULL) 
-       ON CONFLICT (name) DO NOTHING`
-    );
+    const checkProductionWarehouse = await pool.query(
+      'SELECT COUNT(*) FROM warehouses WHERE name = $1',
+      ['Монтаж(Производство)']
+    )
+    if (checkProductionWarehouse.rows[0].count === '0') {
+      await pool.query(
+        `INSERT INTO warehouses (name, parent_id) 
+         VALUES ($1, $2)`,
+        ['Монтаж(Производство)', null]
+      )
+    }
 
-    const passwordHash = await hashPassword('admin123');
-    await pool.query(
-      `INSERT INTO users (username, password_hash, full_name, role) 
-       VALUES ($1, $2, $3, $4) 
-       ON CONFLICT (username) DO NOTHING`,
-      ['admin', passwordHash, 'Генеральный Директор', 'admin']
-    );
+    const checkAdminUser = await pool.query(
+      'SELECT COUNT(*) FROM users WHERE username = $1',
+      ['admin']
+    )
+    if (checkAdminUser.rows[0].count === '0') {
+      const passwordHash = await hashPassword('admin123')
+      await pool.query(
+        `INSERT INTO users (username, password_hash, full_name, role) 
+         VALUES ($1, $2, $3, $4)`,
+        ['admin', passwordHash, 'Генеральный Директор', 'admin']
+      )
+    }
 
-    console.log('Initial data inserted successfully! (only warehouses and admin user)');
+    console.log(
+      'Initial data inserted successfully! (only warehouses and admin user)'
+    )
   } catch (error) {
-    console.error('Error inserting initial data:', error);
+    console.error('Error inserting initial data:', error)
   }
 }
 
